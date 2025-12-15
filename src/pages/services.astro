@@ -1,0 +1,68 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const services = [
+    {
+        title: 'Landscape Design',
+        description: 'Custom landscape designs that transform your outdoor space into a stunning, functional environment. Our designers work with you to create a personalized plan that suits your style, budget, and property.',
+        features: ['Custom design consultations', 'Digital renderings', 'Plant selection guidance', 'Project planning']
+    },
+    {
+        title: 'Lawn Care & Maintenance',
+        description: 'Keep your lawn healthy and beautiful year-round with our comprehensive maintenance services. From mowing to fertilization, we handle it all.',
+        features: ['Weekly/bi-weekly mowing', 'Fertilization programs', 'Weed control', 'Aeration & overseeding']
+    },
+    {
+        title: 'Hardscape Installation',
+        description: 'Enhance your outdoor living space with beautiful hardscape features. Patios, walkways, retaining walls, and more built to last.',
+        features: ['Patios & walkways', 'Retaining walls', 'Outdoor kitchens', 'Fire pits & features']
+    },
+    {
+        title: 'Planting & Garden Design',
+        description: 'Create vibrant gardens with our expert planting services. We select plants that thrive in your local climate and complement your landscape.',
+        features: ['Native plant gardens', 'Flower bed design', 'Shrub & tree planting', 'Seasonal color installations']
+    },
+    {
+        title: 'Irrigation Systems',
+        description: 'Efficient watering solutions that keep your landscape healthy while conserving water. From installation to repair, we have you covered.',
+        features: ['System design & installation', 'Smart controllers', 'Drip irrigation', 'Maintenance & repairs']
+    },
+    {
+        title: 'Outdoor Lighting',
+        description: 'Illuminate your landscape with professionally designed lighting. Enhance safety, security, and ambiance with our lighting solutions.',
+        features: ['Path & accent lighting', 'Security lighting', 'LED upgrades', 'Smart lighting controls']
+    }
+];
+---
+
+<Layout title="Services | Southern Sprouts Landscape">
+    <h1 class="mb-4">Our Services</h1>
+    <p class="text-lg text-gray-300 mb-10 max-w-2xl">
+        We offer a comprehensive range of landscaping services to meet all your outdoor needs. From design to maintenance, our expert team delivers exceptional results.
+    </p>
+
+    <div class="grid gap-8 md:grid-cols-2 mb-12">
+        {services.map((service) => (
+            <div class="bg-gray-900/50 rounded-lg p-6 border border-gray-800 hover:border-primary/50 transition-colors">
+                <h3 class="text-xl font-semibold mb-3 text-primary">{service.title}</h3>
+                <p class="text-gray-300 mb-4">{service.description}</p>
+                <ul class="space-y-2">
+                    {service.features.map((feature) => (
+                        <li class="flex items-center gap-2 text-gray-400">
+                            <span class="text-primary">✓</span>
+                            {feature}
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        ))}
+    </div>
+
+    <div class="bg-primary/10 rounded-lg p-8 border border-primary/30 text-center">
+        <h2 class="mb-4">Get a Free Quote</h2>
+        <p class="text-gray-300 mb-6 max-w-xl mx-auto">
+            Ready to start your landscaping project? Contact us today for a free consultation and quote.
+        </p>
+        <a href="/contact" class="btn btn-lg">Request a Quote</a>
+    </div>
+</Layout>

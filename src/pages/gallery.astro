@@ -1,0 +1,97 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const galleryItems = [
+    {
+        title: 'Modern Backyard Oasis',
+        category: 'Hardscape',
+        description: 'A complete backyard transformation featuring a custom patio, fire pit, and native plantings.'
+    },
+    {
+        title: 'Native Garden Design',
+        category: 'Planting',
+        description: 'Beautiful pollinator garden featuring drought-resistant native plants and perennials.'
+    },
+    {
+        title: 'Stone Pathway Installation',
+        category: 'Hardscape',
+        description: 'Elegant flagstone pathway with landscape lighting and border plantings.'
+    },
+    {
+        title: 'Front Yard Renovation',
+        category: 'Full Landscape',
+        description: 'Complete front yard makeover with new lawn, foundation plantings, and curb appeal enhancements.'
+    },
+    {
+        title: 'Water Feature Design',
+        category: 'Water Features',
+        description: 'Custom pond installation with natural stone waterfall and aquatic plants.'
+    },
+    {
+        title: 'Outdoor Living Space',
+        category: 'Hardscape',
+        description: 'Multi-level paver patio with outdoor kitchen, pergola, and integrated lighting.'
+    },
+    {
+        title: 'Seasonal Color Display',
+        category: 'Planting',
+        description: 'Vibrant annual flower beds designed for year-round color and visual interest.'
+    },
+    {
+        title: 'Privacy Hedge Installation',
+        category: 'Planting',
+        description: 'Evergreen privacy screening with layered shrubs and ornamental grasses.'
+    },
+    {
+        title: 'Fire Pit Gathering Area',
+        category: 'Hardscape',
+        description: 'Circular fire pit with built-in seating, surrounded by ornamental landscaping.'
+    }
+];
+
+const categories = [...new Set(galleryItems.map(item => item.category))];
+---
+
+<Layout title="Gallery | Southern Sprouts Landscape">
+    <h1 class="mb-4">Our Work</h1>
+    <p class="text-lg text-gray-300 mb-8 max-w-2xl">
+        Browse our portfolio of completed projects. Each landscape tells a unique story of transformation and craftsmanship.
+    </p>
+
+    <div class="flex flex-wrap gap-2 mb-8">
+        <span class="px-4 py-2 bg-primary text-primary-content rounded-full text-sm font-medium cursor-pointer">All</span>
+        {categories.map((category) => (
+            <span class="px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-full text-sm font-medium cursor-pointer transition-colors">
+                {category}
+            </span>
+        ))}
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 mb-12">
+        {galleryItems.map((item, index) => (
+            <div class="group bg-gray-900/50 rounded-lg overflow-hidden border border-gray-800 hover:border-primary/50 transition-colors">
+                <div class="aspect-video bg-gradient-to-br from-primary/20 to-complementary/30 flex items-center justify-center">
+                    <div class="text-6xl opacity-50 group-hover:opacity-70 transition-opacity">
+                        {item.category === 'Hardscape' && '🏗️'}
+                        {item.category === 'Planting' && '🌸'}
+                        {item.category === 'Full Landscape' && '🏡'}
+                        {item.category === 'Water Features' && '💧'}
+                    </div>
+                </div>
+                <div class="p-4">
+                    <span class="text-xs text-primary font-medium uppercase tracking-wide">{item.category}</span>
+                    <h3 class="text-lg font-semibold mt-1 mb-2">{item.title}</h3>
+                    <p class="text-gray-400 text-sm">{item.description}</p>
+                </div>
+            </div>
+        ))}
+    </div>
+
+    <div class="bg-gray-900/30 rounded-lg p-8 border border-gray-800 text-center">
+        <h2 class="mb-4">Want to See Your Project Here?</h2>
+        <p class="text-gray-300 mb-6 max-w-xl mx-auto">
+            Let us create a beautiful landscape for your property. Contact us to discuss your vision.
+        </p>
+        <a href="/contact" class="btn btn-lg">Start Your Project</a>
+    </div>
+</Layout>

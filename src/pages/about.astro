@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const teamMembers = [
+    {
+        name: 'Sarah Mitchell',
+        role: 'Founder & Lead Designer',
+        bio: 'With over 15 years of experience in landscape architecture, Sarah founded Southern Sprouts to bring professional design services to homeowners who want beautiful, sustainable outdoor spaces.'
+    },
+    {
+        name: 'Marcus Rodriguez',
+        role: 'Operations Manager',
+        bio: 'Marcus ensures every project runs smoothly from start to finish. His attention to detail and commitment to customer satisfaction keeps our clients coming back.'
+    },
+    {
+        name: 'Emily Chen',
+        role: 'Horticulturist',
+        bio: 'Emily brings her extensive knowledge of native plants and sustainable gardening practices to every project, creating landscapes that thrive in our local climate.'
+    }
+];
+
+const values = [
+    {
+        title: 'Quality Craftsmanship',
+        description: 'We take pride in our work and stand behind every project we complete. From design to installation, quality is our top priority.'
+    },
+    {
+        title: 'Sustainable Practices',
+        description: 'We believe in creating landscapes that are not only beautiful but also environmentally responsible. We prioritize native plants, water conservation, and eco-friendly materials.'
+    },
+    {
+        title: 'Customer Focus',
+        description: 'Your vision is our mission. We listen carefully to understand your needs and work closely with you throughout the entire process.'
+    },
+    {
+        title: 'Community Commitment',
+        description: 'As a local business, we are deeply invested in our community. We support local suppliers and give back through volunteer landscaping projects.'
+    }
+];
+---
+
+<Layout title="About | Southern Sprouts Landscape">
+    <h1 class="mb-4">About Southern Sprouts</h1>
+    <p class="text-lg text-gray-300 mb-10 max-w-2xl">
+        We're passionate about creating beautiful outdoor spaces that enhance your life and connect you with nature.
+    </p>
+
+    <section class="mb-12">
+        <div class="bg-gray-900/50 rounded-lg p-8 border border-gray-800">
+            <h2 class="mb-4">Our Story</h2>
+            <div class="text-gray-300 space-y-4 max-w-3xl">
+                <p>
+                    Southern Sprouts Landscape was founded with a simple belief: everyone deserves a beautiful outdoor space that reflects their personality and enhances their quality of life.
+                </p>
+                <p>
+                    What started as a small lawn care operation has grown into a full-service landscape company, but our core values remain the same. We treat every property as if it were our own, delivering personalized service and exceptional results.
+                </p>
+                <p>
+                    Today, our team of experienced designers, horticulturists, and craftsmen work together to transform ordinary yards into extraordinary outdoor living spaces. From intimate garden retreats to expansive estate landscapes, we bring creativity, expertise, and passion to every project.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-12">
+        <h2 class="mb-6">Our Values</h2>
+        <div class="grid gap-6 md:grid-cols-2">
+            {values.map((value) => (
+                <div class="bg-gray-900/30 rounded-lg p-6 border border-gray-800">
+                    <h3 class="text-lg font-semibold text-primary mb-2">{value.title}</h3>
+                    <p class="text-gray-300">{value.description}</p>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <section class="mb-12">
+        <h2 class="mb-6">Meet Our Team</h2>
+        <div class="grid gap-6 md:grid-cols-3">
+            {teamMembers.map((member) => (
+                <div class="bg-gray-900/50 rounded-lg p-6 border border-gray-800 text-center">
+                    <div class="w-20 h-20 bg-gradient-to-br from-primary/30 to-complementary/30 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">
+                        👤
+                    </div>
+                    <h3 class="text-lg font-semibold">{member.name}</h3>
+                    <p class="text-primary text-sm mb-3">{member.role}</p>
+                    <p class="text-gray-400 text-sm">{member.bio}</p>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <section class="bg-primary/10 rounded-lg p-8 border border-primary/30 text-center">
+        <h2 class="mb-4">Ready to Work With Us?</h2>
+        <p class="text-gray-300 mb-6 max-w-xl mx-auto">
+            We'd love to hear about your project. Get in touch today for a free consultation.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="/services" class="btn btn-lg">View Our Services</a>
+            <a href="/contact" class="btn btn-lg bg-gray-700 hover:bg-gray-600">Contact Us</a>
+        </div>
+    </section>
+</Layout>
